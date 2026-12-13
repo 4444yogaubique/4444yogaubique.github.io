@@ -1,124 +1,121 @@
-# Back-office Pages CMS (https://pagescms.org) : ce fichier décrit ce qu'on peut modifier.
+# Pages CMS back-office (https://pagescms.org): this file describes what can be edited.
 media:
   input: images
   output: images
 
 content:
   - name: site
-    label: Mon site
+    label: My website
     type: file
     path: content/site.json
     format: json
     fields:
       - name: name
-        label: Nom du site
+        label: Website name
         type: string
       - name: email
-        label: E-mail de contact
-        type: string
-      - name: formspree
-        label: Code Formspree (optionnel, ex. xyzabcde)
+        label: Contact email (messages from the contact form go here)
         type: string
       - name: footer
-        label: Texte du pied de page
+        label: Footer text
         type: string
 
       - name: sections
-        label: Modules de la page (glisser pour réordonner)
+        label: Page sections (drag to reorder)
         type: block
         list: true
         blockKey: type
         blocks:
           - name: hero
-            label: Grand bandeau d'accueil
+            label: Top banner (welcome)
             fields:
-              - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
-              - { name: image, label: Image de fond, type: image }
-              - { name: button, label: Texte du bouton, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: image, label: Background image, type: image }
+              - { name: button, label: Button text, type: string }
 
           - name: services
-            label: Services (photos rondes)
+            label: Services (round photos)
             fields:
-              - { name: menu, label: Nom dans le menu (vide = absent du menu), type: string }
-              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Name in the menu (empty = not in the menu), type: string }
+              - { name: title, label: Title, type: string }
               - name: items
                 label: Services
                 type: object
                 list: true
                 fields:
-                  - { name: title, label: Titre, type: string }
-                  - { name: subtitle, label: Sous-titre, type: string }
-                  - { name: text, label: Texte, type: text }
+                  - { name: title, label: Title, type: string }
+                  - { name: subtitle, label: Subtitle, type: string }
+                  - { name: text, label: Text, type: text }
                   - { name: image, label: Photo, type: image }
 
           - name: gallery
-            label: Galerie (carrousel)
+            label: Gallery (slideshow)
             fields:
-              - { name: menu, label: Nom dans le menu, type: string }
-              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Name in the menu, type: string }
+              - { name: title, label: Title, type: string }
               - name: images
                 label: Photos
                 type: object
                 list: true
                 fields:
                   - { name: image, label: Photo, type: image }
-                  - { name: alt, label: Description courte, type: string }
+                  - { name: alt, label: Short description, type: string }
 
           - name: banner
-            label: Bandeau jaune + image
+            label: Yellow banner + image
             fields:
-              - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
               - { name: image, label: Image, type: image }
 
           - name: team
-            label: Équipe
+            label: Team
             fields:
-              - { name: menu, label: Nom dans le menu, type: string }
-              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Name in the menu, type: string }
+              - { name: title, label: Title, type: string }
               - name: members
-                label: Personnes
+                label: People
                 type: object
                 list: true
                 fields:
-                  - { name: name, label: Prénom, type: string }
-                  - { name: role, label: Fonction, type: string }
-                  - { name: bio, label: Présentation, type: text }
+                  - { name: name, label: Name, type: string }
+                  - { name: role, label: Role, type: string }
+                  - { name: bio, label: About, type: text }
                   - { name: photo, label: Photo, type: image }
 
           - name: schedule
-            label: Horaires
+            label: Schedule
             fields:
-              - { name: menu, label: Nom dans le menu, type: string }
-              - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte, type: text }
-              - { name: button, label: Texte du bouton, type: string }
+              - { name: menu, label: Name in the menu, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text, type: text }
+              - { name: button, label: Button text, type: string }
 
           - name: faq
-            label: Questions fréquentes
+            label: Questions (FAQ)
             fields:
-              - { name: menu, label: Nom dans le menu, type: string }
-              - { name: title, label: Titre, type: string }
+              - { name: menu, label: Name in the menu, type: string }
+              - { name: title, label: Title, type: string }
               - name: items
                 label: Questions
                 type: object
                 list: true
                 fields:
                   - { name: question, label: Question, type: string }
-                  - { name: answer, label: Réponse (un retour à la ligne = un paragraphe), type: text }
+                  - { name: answer, label: Answer (each new line = a new paragraph), type: text }
 
           - name: text
-            label: Texte libre (+ image)
+            label: Free text (+ image)
             fields:
-              - { name: menu, label: Nom dans le menu, type: string }
-              - { name: title, label: Titre, type: string }
-              - { name: image, label: Image (optionnelle), type: image }
-              - { name: text, label: Texte, type: text }
+              - { name: menu, label: Name in the menu, type: string }
+              - { name: title, label: Title, type: string }
+              - { name: image, label: Image (optional), type: image }
+              - { name: text, label: Text, type: text }
 
           - name: contact
-            label: Contact (formulaire)
+            label: Contact (form)
             fields:
-              - { name: title, label: Titre, type: string }
-              - { name: text, label: Texte (accès, métro...), type: text }
-              - { name: map, label: Adresse pour la carte (vide = pas de carte), type: string }
+              - { name: title, label: Title, type: string }
+              - { name: text, label: Text (address, metro...), type: text }
+              - { name: map, label: Address for the map (empty = no map), type: string }
