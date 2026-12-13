@@ -114,7 +114,10 @@
       </section>`,
 
     contact: (s) => {
-      const action = site.formspree ? `https://formspree.io/f/${esc(site.formspree)}` : '';
+      // Messages go to the "E-mail de contact" set in the back-office (free FormSubmit service),
+      // or to a Formspree form if a Formspree code is filled in.
+      const action = site.formspree ? `https://formspree.io/f/${esc(site.formspree)}`
+        : site.email ? `https://formsubmit.co/${esc(site.email)}` : '';
       return `
       <section class="contact" id="contact">
         <div class="wrap contact-grid">
@@ -125,6 +128,8 @@
             ${s.map ? `<iframe class="map" src="https://www.google.com/maps?q=${encodeURIComponent(s.map)}&output=embed" loading="lazy" title="Map"></iframe>` : ''}
           </div>
           <form class="form" ${action ? `action="${action}" method="POST"` : ''}>
+            <input type="hidden" name="_subject" value="Message from the website - ${esc(site.name)}">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <input type="email" name="email" placeholder="Email address *" required>
             <input type="text" name="name" placeholder="Name *" required>
             <input type="tel" name="phone" placeholder="Phone number">
@@ -194,15 +199,9 @@
     }, { passive: true });
   });
 
-  // Contact form without Formspree: open the visitor's mail app.
+  // No contact email configured yet.
   const form = document.querySelector('.form');
-  if (form && !site.formspree) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const d = new FormData(form);
-      const body = `${d.get('message')}\n\n${d.get('name')} - ${d.get('email')} ${d.get('phone') || ''}`;
-      if (site.email) location.href = `mailto:${site.email}?subject=${encodeURIComponent('Contact - ' + site.name)}&body=${encodeURIComponent(body)}`;
-      else alert('Contact email not configured yet.');
-    });
+  if (form && !form.getAttribute('action')) {
+    form.addEventListener('submit', (e) => { e.preventDefault(); alert('Contact email not configured yet.'); });
   }
 })();
