@@ -44,7 +44,7 @@
           <h2>${esc(s.title)}</h2>
           <div class="slider">
             <div class="slides">
-              ${imgs.map((im) => `<figure class="slide"><img src="${src(im.image)}" alt="${esc(im.alt)}" loading="lazy"></figure>`).join('')}
+              ${imgs.map((im) => `<figure class="slide"><img src="${src(im.image)}" alt="${esc(im.alt)}"></figure>`).join('')}
             </div>
             <div class="slider-nav">
               <button class="prev" aria-label="Previous">&#8249;</button>
@@ -172,10 +172,13 @@
     const slides = [...track.children];
     const count = slider.querySelector('.count');
     let i = 0;
+    // Large screens: slides line up from the left. Small screens: the current slide is centred.
+    const wide = () => matchMedia('(min-width: 901px)').matches;
+    const pos = (sl) => (wide() ? sl.offsetLeft - 40 : sl.offsetLeft - (track.clientWidth - sl.clientWidth) / 2);
     const show = (n) => {
       i = (n + slides.length) % slides.length;
       count.textContent = `${i + 1} / ${slides.length}`;
-      track.scrollTo({ left: slides[i].offsetLeft - (track.clientWidth - slides[i].clientWidth) / 2, behavior: 'smooth' });
+      track.scrollTo({ left: pos(slides[i]), behavior: 'smooth' });
     };
     slider.querySelector('.prev').onclick = () => show(i - 1);
     slider.querySelector('.next').onclick = () => show(i + 1);
@@ -184,8 +187,7 @@
     track.addEventListener('scroll', () => {
       clearTimeout(timer);
       timer = setTimeout(() => {
-        const mid = track.scrollLeft + track.clientWidth / 2;
-        const dist = (sl) => Math.abs(sl.offsetLeft + sl.clientWidth / 2 - mid);
+        const dist = (sl) => Math.abs(pos(sl) - track.scrollLeft);
         const best = slides.reduce((b, sl, k) => (dist(sl) < dist(slides[b]) ? k : b), 0);
         if (best !== i) { i = best; count.textContent = `${i + 1} / ${slides.length}`; }
       }, 150);
