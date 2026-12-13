@@ -1,36 +1,31 @@
 {
   "name": "4444 yoga ubique",
-  "email": "",
-  "formspree": "",
+  "email": "4444yogaubique@gmail.com",
   "footer": "© 2026 4444 yoga ubique",
   "sections": [
     {
-      "type": "hero",
       "title": "Iyengar Yoga : Balance & Wellness",
       "text": "Discover the transformative power of Iyengar Yoga with 4444 yoga ubique in North North East of Paris. Join our classes to enhance your strength, flexibility, and mental well-being. Experience personalized guidance in a welcoming environment. Story of 10 avatars of Vishnu illustrated by son.",
       "image": "images/illustration.jpg",
-      "button": "Contact Us"
+      "button": "Contact Us",
+      "type": "hero"
     },
     {
-      "type": "services",
       "menu": "Services",
       "title": "Our Yoga Services",
       "items": [
         {
           "title": "Iyengar Yoga Classes",
-          "subtitle": "",
           "text": "Experience the precision of Iyengar Yoga in forcus on alignement/absorption/fixation/stretch, tailored for all levels to improve strength and flexibility. Classes are taught in French for all levels (English and Japanese spoken).",
           "image": "images/service-cours.jpg"
         },
         {
           "title": "Yoga for Stress Relief",
-          "subtitle": "",
           "text": "Texte à compléter : ce passage n'apparaissait pas sur les captures d'écran.",
           "image": "images/service-stress.jpg"
         },
         {
           "title": "Private Yoga Class",
-          "subtitle": "",
           "text": "Personalized one-on-one Iyengar Yoga coaching designed to meet your individual wellness goals. Possible at studio or home.",
           "image": "images/galerie-1.jpg"
         },
@@ -42,42 +37,67 @@
         },
         {
           "title": "Corporate Wellness Programs",
-          "subtitle": "",
           "text": "Bring balance to your workplace with tailored yoga and Shiatsu sessions to enhance employee wellbeing.",
           "image": "images/service-entreprise.jpg"
         },
         {
           "title": "Shiatsu",
-          "subtitle": "",
           "text": "Relax and heal with traditional Japanese Shiatsu massage to reduce stress and enhance your body's energy flow. CPF Shiatsu 200h varidated. Preparing for 250h.",
           "image": "images/service-shiatsu.jpg"
         }
-      ]
+      ],
+      "type": "services"
     },
     {
-      "type": "gallery",
       "menu": "Gallery",
       "title": "Gallery",
       "images": [
-        { "image": "images/galerie-1.jpg", "alt": "The studio" },
-        { "image": "images/galerie-2.jpg", "alt": "Yoga Dipika, B.K.S. Iyengar" },
-        { "image": "images/galerie-3.jpg", "alt": "Seated postures" },
-        { "image": "images/galerie-4.jpg", "alt": "Cat in the garden" },
-        { "image": "images/galerie-5.jpg", "alt": "Postures on tatami" },
-        { "image": "images/galerie-6.jpg", "alt": "Headstands" },
-        { "image": "images/galerie-7.jpg", "alt": "Old photo" },
-        { "image": "images/galerie-8.jpg", "alt": "Statue" },
-        { "image": "images/galerie-9.jpg", "alt": "Paintings" }
-      ]
+        {
+          "image": "images/galerie-1.jpg",
+          "alt": "The studio"
+        },
+        {
+          "image": "images/galerie-2.jpg",
+          "alt": "Yoga Dipika, B.K.S. Iyengar"
+        },
+        {
+          "image": "images/galerie-3.jpg",
+          "alt": "Seated postures"
+        },
+        {
+          "image": "images/galerie-4.jpg",
+          "alt": "Cat in the garden"
+        },
+        {
+          "image": "images/galerie-5.jpg",
+          "alt": "Postures on tatami"
+        },
+        {
+          "image": "images/galerie-6.jpg",
+          "alt": "Headstands"
+        },
+        {
+          "image": "images/galerie-7.jpg",
+          "alt": "Old photo"
+        },
+        {
+          "image": "images/galerie-8.jpg",
+          "alt": "Statue"
+        },
+        {
+          "image": "images/galerie-9.jpg",
+          "alt": "Paintings"
+        }
+      ],
+      "type": "gallery"
     },
     {
-      "type": "banner",
       "title": "Balance your body, mind, and soul with Iyengar yoga.",
       "text": "Join us to transform your life! Leave the devices for a while? Illustration by son.",
-      "image": "images/illustration.jpg"
+      "image": "images/illustration.jpg",
+      "type": "banner"
     },
     {
-      "type": "team",
       "menu": "Team",
       "title": "Team",
       "members": [
@@ -87,17 +107,17 @@
           "bio": "I discovered Yoga Iyengar in 2013 after injury. Formed by Faeq Biria and then by Corine Biria. Regular weekly assistant for Corine's Tuesday and André's Thursday therapy class since 2022.",
           "photo": "images/emi.jpg"
         }
-      ]
+      ],
+      "type": "team"
     },
     {
-      "type": "schedule",
       "menu": "Schedule",
       "title": "Connect with us to experience Iyengar yoga sessions tailored to your wellness journey.",
       "text": "Classes are held in French (Japanese and English possible). Monday 12:00-13:30 (Level 2), Tuesday 19:00-20:30 (Level 2), Wednesday 19:00-20:30 (Level 1)",
-      "button": "Schedule Now"
+      "button": "Schedule Now",
+      "type": "schedule"
     },
     {
-      "type": "faq",
       "title": "Frequently Asked Questions",
       "items": [
         {
@@ -120,13 +140,13 @@
           "question": "How often should I practice Iyengar Yoga?",
           "answer": "Constant practice and non attachment is a key. Practice Iyengar Yoga at least 2-3 times a week for its full benefits. However, even a single class with short sequence with inverted positions per week can be beneficial."
         }
-      ]
+      ],
+      "type": "faq"
     },
     {
-      "type": "contact",
       "title": "Connect with 4444 yoga ubique",
       "text": "Nearest subway station would be Chateau Rouge (line 4), Marx Dormoy (ligne 12), La Chapelle (ligne 2), Gard du Nord (RER B or D then Exit 5 of Hall 9 rue de Maubeuge Hopital Lariboisière), bus 302 (Doudeauville)",
-      "map": ""
+      "type": "contact"
     }
   ]
 }
