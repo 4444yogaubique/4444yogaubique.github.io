@@ -1,0 +1,124 @@
+# Back-office Pages CMS (https://pagescms.org) : ce fichier décrit ce qu'on peut modifier.
+media:
+  input: images
+  output: images
+
+content:
+  - name: site
+    label: Mon site
+    type: file
+    path: content/site.json
+    format: json
+    fields:
+      - name: name
+        label: Nom du site
+        type: string
+      - name: email
+        label: E-mail de contact
+        type: string
+      - name: formspree
+        label: Code Formspree (optionnel, ex. xyzabcde)
+        type: string
+      - name: footer
+        label: Texte du pied de page
+        type: string
+
+      - name: sections
+        label: Modules de la page (glisser pour réordonner)
+        type: block
+        list: true
+        blockKey: type
+        blocks:
+          - name: hero
+            label: Grand bandeau d'accueil
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: image, label: Image de fond, type: image }
+              - { name: button, label: Texte du bouton, type: string }
+
+          - name: services
+            label: Services (photos rondes)
+            fields:
+              - { name: menu, label: Nom dans le menu (vide = absent du menu), type: string }
+              - { name: title, label: Titre, type: string }
+              - name: items
+                label: Services
+                type: object
+                list: true
+                fields:
+                  - { name: title, label: Titre, type: string }
+                  - { name: subtitle, label: Sous-titre, type: string }
+                  - { name: text, label: Texte, type: text }
+                  - { name: image, label: Photo, type: image }
+
+          - name: gallery
+            label: Galerie (carrousel)
+            fields:
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: title, label: Titre, type: string }
+              - name: images
+                label: Photos
+                type: object
+                list: true
+                fields:
+                  - { name: image, label: Photo, type: image }
+                  - { name: alt, label: Description courte, type: string }
+
+          - name: banner
+            label: Bandeau jaune + image
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: image, label: Image, type: image }
+
+          - name: team
+            label: Équipe
+            fields:
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: title, label: Titre, type: string }
+              - name: members
+                label: Personnes
+                type: object
+                list: true
+                fields:
+                  - { name: name, label: Prénom, type: string }
+                  - { name: role, label: Fonction, type: string }
+                  - { name: bio, label: Présentation, type: text }
+                  - { name: photo, label: Photo, type: image }
+
+          - name: schedule
+            label: Horaires
+            fields:
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte, type: text }
+              - { name: button, label: Texte du bouton, type: string }
+
+          - name: faq
+            label: Questions fréquentes
+            fields:
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: title, label: Titre, type: string }
+              - name: items
+                label: Questions
+                type: object
+                list: true
+                fields:
+                  - { name: question, label: Question, type: string }
+                  - { name: answer, label: Réponse (un retour à la ligne = un paragraphe), type: text }
+
+          - name: text
+            label: Texte libre (+ image)
+            fields:
+              - { name: menu, label: Nom dans le menu, type: string }
+              - { name: title, label: Titre, type: string }
+              - { name: image, label: Image (optionnelle), type: image }
+              - { name: text, label: Texte, type: text }
+
+          - name: contact
+            label: Contact (formulaire)
+            fields:
+              - { name: title, label: Titre, type: string }
+              - { name: text, label: Texte (accès, métro...), type: text }
+              - { name: map, label: Adresse pour la carte (vide = pas de carte), type: string }
